@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>金融生成AIベーシック 学習ノート</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Study Workspace</p>
+        <h1>金融生成AIベーシック</h1>
+      </div>
+      <div class="stats" aria-label="学習状況">
+        <div>
+          <span id="totalCount">0</span>
+          <small>問</small>
+        </div>
+        <div>
+          <span id="doneCount">0</span>
+          <small>復習済み</small>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-band" aria-label="学習コントロール">
+        <div class="search-wrap">
+          <label for="searchInput">検索</label>
+          <input id="searchInput" type="search" placeholder="例: ハルシネーション、個人情報、プロンプト" />
+        </div>
+        <div class="chapter-tabs" id="chapterTabs" aria-label="章フィルター"></div>
+        <div class="mode-switch" aria-label="表示モード">
+          <button class="mode-btn active" data-mode="study">学習</button>
+          <button class="mode-btn" data-mode="quiz">クイズ</button>
+          <button class="mode-btn" data-mode="review">復習</button>
+        </div>
+      </section>
+
+      <section class="overview" id="overview"></section>
+      <section class="question-list" id="questionList" aria-live="polite"></section>
+    </main>
+
+    <template id="questionTemplate">
+      <article class="question-card">
+        <div class="card-head">
+          <div>
+            <p class="chapter-label"></p>
+            <h2></h2>
+          </div>
+          <label class="review-toggle">
+            <input type="checkbox" />
+            <span>復習済み</span>
+          </label>
+        </div>
+        <p class="prompt"></p>
+        <div class="choices"></div>
+        <div class="actions">
+          <button class="answer-btn">答えを見る</button>
+          <a class="detail-link" target="_self">詳しい解説</a>
+        </div>
+        <div class="answer-panel" hidden>
+          <p class="answer"></p>
+          <p class="summary"></p>
+          <details>
+            <summary>本文の解説を読む</summary>
+            <div class="explanation"></div>
+          </details>
+        </div>
+      </article>
+    </template>
+
+    <script src="questions-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
